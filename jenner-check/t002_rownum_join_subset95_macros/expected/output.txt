@@ -1,0 +1,75 @@
+                                                   The Jenner System            07:58 Wednesday, December 30, 2026     1
+
+                                                The UNIVARIATE Procedure
+                                                   Variable:  aggloss
+
+                                                        Moments
+
+                            N                          40    Sum Weights                 40
+                            Mean                  31494.5    Sum Observations       1259780
+                            Std Deviation      17551.1652    Variance             308043398
+                            Skewness           0.01004653    Kurtosis            -1.1988596
+                            Uncorrected SS     5.16898E10    Corrected SS        1.20137E10
+                            Coeff Variation    55.7277148    Std Error Mean      2775.08287
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     31494.50     Std Deviation              17551
+                                 Median   31194.50     Variance               308043398
+                                 Mode          .       Range                      58431
+                                                       Interquartile Range        30580
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  11.34903    Pr > |t|    <.0001
+                                    Sign           M        20    Pr >= |M|   <.0001
+                                    Signed Rank    S       410    Pr >= |S|   <.0001
+
+
+                                                Quantiles (Definition 5)
+ 
+                                                 Level         Quantile
+
+                                                 100% Max       61160.0
+                                                 99%            61160.0
+                                                 95%            58566.5
+                                                 90%            55358.5
+                                                 75% Q3         46484.5
+                                                 50% Median     31194.5
+                                                 25% Q1         15904.5
+                                                 10%             7030.5
+                                                 5%              4572.5
+                                                 1%              2729.0
+                                                 0% Min          2729.0
+
+
+                                                  Extreme Observations
+ 
+                                         ----Lowest----        ----Highest----
+ 
+                                         Value      Obs         Value      Obs
+
+                                          2729        1         54744       36
+                                          3958        2         55973       37
+                                          5187        3         57202       38
+                                          6416        4         59931       39
+                                          7645        5         61160       40
+
+
+                                                   The Jenner System            07:58 Wednesday, December 30, 2026     2
+
+                                                  The MEANS Procedure
+
+                                              Analysis Variable : aggloss
+
+                                            N         Minimum         Maximum
+                                           ----------------------------------
+                                           78         1919.00        57202.00
+                                           ----------------------------------
+

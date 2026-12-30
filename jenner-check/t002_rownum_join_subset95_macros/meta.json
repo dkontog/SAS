@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_rownum_join_subset95_macros",
+  "source_file": "Oprisk.sas",
+  "source_blob_sha": "4633bbe9fb1f1c4777646a74dff0f77c61cf2e4c",
+  "source_commit": "d50ce4afe763b925bf1cdc150f221ac876646217",
+  "notes": "Row-numbering, randomising, union and 95th-percentile macros called on mock aggregate-loss samples (40 rows each)."
+}

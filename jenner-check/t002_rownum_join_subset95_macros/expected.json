@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-30T07:59:05.315721Z",
+  "_captured_run_id": "r_bd9badf93dee42a0953c09e6bd3cb4dc",
+  "status": "ok",
+  "exit_code": 1,
+  "log_contains": [
+    "NOTE: The data set WORK.AGGLOSSSAMPLE_EXT_FRAUD1_1 has 40 observations and 1 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": [
+      "This CREATE TABLE statement recursively references the target table. A consequence of this is a possible data integrity problem."
+    ]
+  }
+}
