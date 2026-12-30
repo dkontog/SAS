@@ -1,0 +1,156 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Loss capping, insurance layers and risk summation from Oprisk.sas lines 1633-1725, run on a mock LOSSES_&i table */
+5          %let i=1;
+6
+7          data LOSSES_&i;
+8            do k=1 to 50;
+9              EXT_FRAUD = 600000*k;
+10             INT_FRAUD = 350000*k;
+11             BUS_RES   = 20000*k;
+12             DATA      = 700000*k;
+13             FIN_CRIME = 500000*k;
+14             IT_CYBER  = 900000*k;
+15             LEGAL_REG = 600000*k;
+16             PEOPLE    = 25000*k;
+17             PROC_EXEC = 150000*k;
+18             SUPPLIER  = 300000*k;
+19             TECH_RES  = 1000000*k;
+20             output;
+21           end;
+22           drop k;
+23         run;
+
+NOTE: The data set WORK.LOSSES_1 has 50 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+24
+25         PROC SQL;
+26         CREATE TABLE BOUND_LOSSES_&i
+27         AS
+28         SELECT
+29         CASE WHEN EXT_FRAUD>= 28236820 THEN 28236820 ELSE EXT_FRAUD END AS EXT_FRAUD,
+30         CASE WHEN INT_FRAUD >= 14544886 THEN 14544886 ELSE INT_FRAUD END AS INT_FRAUD,
+31         CASE WHEN BUS_RES >= 400000 THEN 400000 ELSE BUS_RES END AS BUS_RES,
+32         CASE WHEN DATA >= 24902350 THEN 24902350 ELSE DATA END AS DATA,
+33         CASE WHEN FIN_CRIME >= 22932160 THEN 22932160 ELSE FIN_CRIME END AS FIN_CRIME,
+34         CASE WHEN IT_CYBER >= 33766888 THEN 33766888 ELSE IT_CYBER END AS IT_CYBER,
+35         CASE WHEN LEGAL_REG >= 21919560 THEN 21919560 ELSE LEGAL_REG END AS LEGAL_REG,
+36         CASE WHEN PEOPLE >= 787000 THEN 787000 ELSE PEOPLE END AS PEOPLE,
+37         CASE WHEN PROC_EXEC >= 4592960 THEN 4592960 ELSE PROC_EXEC END AS PROC_EXEC,
+38         CASE WHEN SUPPLIER >= 9603147 THEN 9603147 ELSE SUPPLIER END AS SUPPLIER,
+39         CASE WHEN TECH_RES >= 37712600 THEN 37712600 ELSE TECH_RES END AS TECH_RES
+40         FROM LOSSES_&i
+41         ;
+NOTE: Table WORK.BOUND_LOSSES_1 created, with 50 rows and 11 columns.
+42         QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+43
+44
+45
+46         PROC SQL;
+47         CREATE TABLE INS_AGG_&i
+48         AS
+49         SELECT  SUM(EXT_FRAUD, INT_FRAUD) AS POLICY_A,
+50         		BUS_RES,
+51         		PROC_EXEC AS POLICY_C,
+52         		LEGAL_REG as POLICY_D,
+53         DATA,
+54         FIN_CRIME,
+55         IT_CYBER,
+56         PEOPLE,
+57         SUPPLIER,
+58         TECH_RES
+59         FROM BOUND_LOSSES_&i
+60         ;
+NOTE: Table WORK.INS_AGG_1 created, with 50 rows and 10 columns.
+61         QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+62
+63
+64
+65         PROC SQL;
+66         CREATE TABLE LOSSES_INS_&i
+67         AS
+68         SELECT
+69         CASE WHEN POLICY_A>1000000 THEN (POLICY_A-10000000+1500000)
+70          	 WHEN POLICY_A BETWEEN 1500000 AND 1000000 THEN 1500000
+71         	 ELSE POLICY_A END AS POLICY_A,
+72
+73         BUS_RES,
+74         DATA,
+75         FIN_CRIME,
+76         IT_CYBER,
+77         CASE WHEN POLICY_D>20000000 THEN (POLICY_D-20000000+1500000)
+78         	 WHEN POLICY_D BETWEEN 1500000 AND 20000000 THEN 1500000
+79         	 ELSE POLICY_D END AS POLICY_D,
+80         PEOPLE,
+81         CASE WHEN POLICY_C>10000000 THEN (POLICY_C-10000000+1500000)
+82         	 WHEN POLICY_C BETWEEN 1500000 AND 10000000 THEN 1500000
+83         	 ELSE POLICY_C END AS POLICY_C,
+84         SUPPLIER,
+85         TECH_RES
+86         FROM INS_AGG_&i
+87         ;
+NOTE: Table WORK.LOSSES_INS_1 created, with 50 rows and 10 columns.
+88         QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+89
+90
+91
+92         /*RISK SUMMATION*/
+93
+94         PROC SQL;
+95         CREATE TABLE OPLOSS_&i
+96         AS
+97         SELECT
+98         Sum(POLICY_A,
+99         BUS_RES,
+100        POLICY_C,
+101        POLICY_D,
+102        DATA,
+103        FIN_CRIME,
+104        IT_CYBER,
+105        PEOPLE,
+106        SUPPLIER,
+107        TECH_RES) as oploss
+108        from
+109        LOSSES_INS_&i
+110        ;
+NOTE: Table WORK.OPLOSS_1 created, with 50 rows and 1 columns.
+111        QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+112
+113        PROC UNIVARIATE DATA=OPLOSS_&i;
+114          VAR oploss;
+115          output out=Pctls_&i pctlpts=20 40 50 70 80 82 84 86 88 90 95 97.5 99 99.5 99.9 pctlpre=PostTest_
+116                      pctlname=P20 P40 P50 P70 P80 P82 P84 P86 P88 P90 P95 P975 p99 p995 p999;
+117        RUN;
+NOTE: There were 50 observations read from the data set WORK.OPLOSS_1.
+NOTE: The data set WORK.PCTLS_1 has 1 observations and 15 variables.
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

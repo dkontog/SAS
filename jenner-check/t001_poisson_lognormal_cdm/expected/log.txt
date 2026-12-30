@@ -1,0 +1,132 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Block 1a (External Fraud, Stressed-Extreme) of Oprisk.sas lines 140-213; the macro index &i is set here */
+5          %let i=1;
+6
+7          ods graphics on;
+NOTE: ODS Graphics is ON (format=SVG).
+8          data claimcount_ext_fraud1_&i(keep=numLosses);
+9          	/*call streaminit(12345);*/
+10         	label numLosses='Number of Loss Events in a Year';
+11         	lambda=1;
+12         	do n=1 to 500;
+13         	numLosses=rand('POISSON',Lambda);
+14         	output;
+15         	end;
+16         run;
+
+NOTE: The data set WORK.CLAIMCOUNT_EXT_FRAUD1_1 has 500 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+17
+18         proc freq data=claimcount_ext_fraud1_&i;
+19         tables numLosses / plots=freqplot;
+20         run;
+NOTE: There were 100 observations read from the data set WORK.CLAIMCOUNT_EXT_FRAUD1_1.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+21
+22         /* Fit an intercept-only Poisson count model and
+23            write estimates to an item store */
+24         proc countreg data=claimcount_ext_fraud1_&i;
+25            model numLosses= / dist=poisson;
+26            store countStorePoisson;
+27         run;
+NOTE: The item store COUNTSTOREPOISSON has been created.
+NOTE: PROCEDURE COUNTREG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+28
+29         /* Simulate data for Lognormal severity model */
+30
+31         data claimsev_ext_fraud1_&i(keep=y label='Simple Lognormal Sample');
+32         call streaminit(45678);
+33         label y='Response Variable';
+34         Mu = 12.68467112;
+35         Sigma = 2.087373901;
+36         do n = 1 to 500;
+37         y = exp(Mu) * rand('LOGNORMAL')**Sigma;
+38         output;
+39         end;
+40         run;
+
+NOTE: The data set WORK.CLAIMSEV_EXT_FRAUD1_1 has 500 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+41
+42         proc sgplot data=claimsev_ext_fraud1_&i; histogram y; run;
+NOTE: Listing image output written to ./ods_output/sgplot.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+43
+44         /* Fit severity models and write estimates to a data set */
+45         proc severity data=claimsev_ext_fraud1_&i criterion=aicc outest=sevest covout plots=none;
+46            loss y;
+47            dist _predefined_;
+48         run;
+NOTE: PROCEDURE SEVERITY used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+49
+50         /* Simulate and estimate Poisson-Lognormal compound distribution model */
+51         proc hpcdm countstore=countStorePoisson severityest=sevest
+52                    seed=13579 nreplicates=10000 plots=(edf(alpha=0.05) density )
+53                    print=(summarystatistics percentiles) ;
+54            severitymodel logn;
+55            output out=aggLossSample_ext_fraud1_&i samplevar=aggloss ;
+56            outsum out=aggLossSummary_ext_fraud1_&i mean stddev skewness kurtosis
+57                  p01 p05 p95 p995 pctlpts=10 30 50 70 80 90 97.5 99.9;
+58         run;
+NOTE: The data set WORK.AGGLOSSSAMPLE_EXT_FRAUD1_1 has 10000 observations and 3 variables.
+NOTE: The data set WORK.AGGLOSSSUMMARY_EXT_FRAUD1_1 has 1 observations and 20 variables.
+NOTE: PROCEDURE HPCDM used (Total process time):
+      real time           0.08 seconds
+      cpu time            0.08 seconds
+      
+
+59
+60         /* Conduct parameter perturbation analysis of
+61            the Poisson-Lognormal compound distribution model */
+62         proc hpcdm countstore=countStorePoisson severityest=sevest
+63                    seed=13579 nreplicates=10000 nperturbedsamples=50
+64                    print(only)=(perturbsummary) plots=all;
+65            severitymodel logn;
+66            output out=aggLossSample_ext_fraud1_&i  samplevar=aggloss;
+67            outsum out=aggLossSummary_ext_fraud1_&i mean stddev skewness kurtosis
+68                   p01 p05 p95 p995 pctlpts=10 30 50 70 80 90 97.5 99.9;
+69         run;
+NOTE: The data set WORK.AGGLOSSSAMPLE_EXT_FRAUD1_1 has 10000 observations and 4 variables.
+NOTE: The data set WORK.AGGLOSSSUMMARY_EXT_FRAUD1_1 has 51 observations and 21 variables.
+NOTE: PROCEDURE HPCDM used (Total process time):
+      real time           0.18 seconds
+      cpu time            0.26 seconds
+      
+
+70
+71
+72
+73
+74
+75
+76         /*1b. Simulation for Moderate-Stressed*/
+77
+78         /*Simulate data for an intercept only Poisson Model*/
+79

@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-30T07:59:05.283286Z",
+  "_captured_run_id": "r_457fe027436240e4bb2d683991138d1e",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.CLAIMCOUNT_EXT_FRAUD1_1 has 500 observations and 1 variables.",
+    "NOTE: The data set WORK.CLAIMSEV_EXT_FRAUD1_1 has 500 observations and 1 variables.",
+    "NOTE: The item store COUNTSTOREPOISSON has been created."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

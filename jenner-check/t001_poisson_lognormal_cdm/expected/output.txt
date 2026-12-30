@@ -1,0 +1,436 @@
+                                                   The Jenner System            07:58 Wednesday, December 30, 2026     1
+
+                                                   The FREQ Procedure
+
+                                            Number of Loss Events in a Year
+
+                                                                   Cumulative    Cumulative
+                             numLosses    Frequency     Percent     Frequency      Percent
+                             --------------------------------------------------------------
+                                     0          39       39.00            39        39.00
+                                     1          37       37.00            76        76.00
+                                     2          13       13.00            89        89.00
+                                     3          11       11.00           100       100.00
+
+                                                   The Jenner System            07:58 Wednesday, December 30, 2026     2
+
+                                                 The COUNTREG Procedure
+                                                   Model Fit Summary
+
+                                Dependent Variable                            numLosses
+                                Number of Observations                              100
+                                Data Set                   WORK.CLAIMCOUNT_EXT_FRAUD1_1
+                                Model                                           Poisson
+                                Log Likelihood                               -128.63918
+                                Maximum Absolute Gradient                     3.3678E-6
+                                Number of Iterations                                  4
+                                Optimization Method                      Newton-Raphson
+                                AIC                                          259.278358
+                                SBC                                          261.883528
+
+                                                  Algorithm converged.
+
+                                                  Parameter Estimates
+
+                           Parameter  DF   Estimate  Standard Error  t Value  Approx Pr > |t|
+                           ---------  --  ---------  --------------  -------  ---------------
+                           Intercept   1  -0.040822        0.102062    -0.40           0.6892
+
+
+                                                   The Jenner System            07:58 Wednesday, December 30, 2026     3
+
+                                                 The SEVERITY Procedure
+                                                     Input Data Set
+
+                                          Name      WORK.CLAIMSEV_EXT_FRAUD1_1
+                                          Label     Simple Lognormal Sample   
+
+                                                    Model Selection               
+
+                                     Distribution  Converged        AICC  Selected
+                                     ------------  ---------  ----------  --------
+                                     Burr          Yes        2978.06967  No      
+                                     Exp           Yes        3177.89693  No      
+                                     Gamma         Yes        3019.45199  No      
+                                     Igauss        Yes        3046.54983  No      
+                                     Logn          Yes        2975.12701  Yes     
+                                     Pareto        Yes        2978.78228  No      
+                                     Gpd           Yes        2978.78228  No      
+                                     Weibull       Yes        2990.38495  No      
+
+                                                   Burr Distribution                      
+                                                Distribution Information                  
+
+                              Name                     Burr                               
+                              Description              Burr Distribution (Type XII Family)
+                              Distribution Parameters  3                                  
+
+                                                  Convergence Status              
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                  Optimization Summary        
+
+                                          Optimization Technique  Trust Region
+                                          Iterations              7           
+                                          Function Calls          9           
+                                          Log Likelihood          -1485.90984 
+
+                                                     Fit Statistics        
+
+                                             -2 Log Likelihood   2971.81967
+                                             AIC                 2977.81967
+                                             AICC                2978.06967
+                                             BIC                 2985.63518
+                                             Kolmogorov-Smirnov     0.61437
+                                             Anderson-Darling       0.28463
+                                             Cramer-von Mises       0.04455
+
+                                                  Parameter Estimates                             
+
+                      Parameter        DF      Estimate  Standard Error   t Value  Approx Pr > |t|
+                      ---------  --------  ------------  --------------  --------  ---------------
+                      Theta             1  418630.08260    349137.56210      1.20           0.2334
+                      Alpha             1       1.15706         0.47494      2.44           0.0167
+                      Gamma             1       0.76798         0.11862      6.47           <.0001
+
+                                                   Exp Distribution                 
+                                               Distribution Information             
+
+                                   Name                     Exp                     
+                                   Description              Exponential Distribution
+                                   Distribution Parameters  1                       
+
+                                                  Convergence Status              
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                  Optimization Summary        
+
+                                          Optimization Technique  Trust Region
+                                          Iterations              0           
+                                          Function Calls          1           
+                                          Log Likelihood          -1587.92806 
+
+                                                     Fit Statistics        
+
+                                             -2 Log Likelihood   3175.85612
+                                             AIC                 3177.85612
+                                             AICC                3177.89693
+                                             BIC                 3180.46129
+                                             Kolmogorov-Smirnov     4.50758
+                                             Anderson-Darling      62.39082
+                                             Cramer-von Mises       8.74919
+
+                                                  Parameter Estimates                             
+
+                     Parameter        DF       Estimate  Standard Error   t Value  Approx Pr > |t|
+                     ---------  --------  -------------  --------------  --------  ---------------
+                     Theta             1  2897273.23299    291187.13157      9.95           <.0001
+
+                                                  Gamma Distribution             
+                                               Distribution Information          
+
+                                      Name                     Gamma             
+                                      Description              Gamma Distribution
+                                      Distribution Parameters  2                 
+
+                                                  Convergence Status              
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                  Optimization Summary        
+
+                                          Optimization Technique  Trust Region
+                                          Iterations              1           
+                                          Function Calls          2           
+                                          Log Likelihood          -1507.66414 
+
+                                                     Fit Statistics        
+
+                                             -2 Log Likelihood   3015.32828
+                                             AIC                 3019.32828
+                                             AICC                3019.45199
+                                             BIC                 3024.53862
+                                             Kolmogorov-Smirnov     1.93090
+                                             Anderson-Darling       5.81595
+                                             Cramer-von Mises       1.08712
+
+                                                  Parameter Estimates                             
+
+                     Parameter        DF       Estimate  Standard Error   t Value  Approx Pr > |t|
+                     ---------  --------  -------------  --------------  --------  ---------------
+                     Theta             1  9400846.14300   2013770.12847      4.67           <.0001
+                     Alpha             1        0.30819         0.03484      8.85           <.0001
+
+                                                  Igauss Distribution                  
+                                                Distribution Information               
+
+                                 Name                     Igauss                       
+                                 Description              Inverse Gaussian Distribution
+                                 Distribution Parameters  2                            
+
+                                                  Convergence Status              
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                  Optimization Summary        
+
+                                          Optimization Technique  Trust Region
+                                          Iterations              5           
+                                          Function Calls          6           
+                                          Log Likelihood          -1521.21306 
+
+                                                     Fit Statistics        
+
+                                             -2 Log Likelihood   3042.42612
+                                             AIC                 3046.42612
+                                             AICC                3046.54983
+                                             BIC                 3051.63646
+                                             Kolmogorov-Smirnov     3.23225
+                                             Anderson-Darling      19.68881
+                                             Cramer-von Mises       3.88560
+
+                                                  Parameter Estimates                             
+
+                     Parameter        DF       Estimate  Standard Error   t Value  Approx Pr > |t|
+                     ---------  --------  -------------  --------------  --------  ---------------
+                     Theta             1  2897273.47117   2791960.02741      1.04           0.3020
+                     Alpha             1        0.01099         0.01071      1.03           0.3072
+
+                                                   Logn Distribution               
+                                               Distribution Information            
+
+                                    Name                     Logn                  
+                                    Description              Lognormal Distribution
+                                    Distribution Parameters  2                     
+
+                                                  Convergence Status              
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                  Optimization Summary        
+
+                                          Optimization Technique  Trust Region
+                                          Iterations              4           
+                                          Function Calls          5           
+                                          Log Likelihood          -1485.50165 
+
+                                                     Fit Statistics        
+
+                                             -2 Log Likelihood   2971.00330
+                                             AIC                 2975.00330
+                                             AICC                2975.12701
+                                             BIC                 2980.21364
+                                             Kolmogorov-Smirnov     0.50641
+                                             Anderson-Darling       0.31240
+                                             Cramer-von Mises       0.04353
+
+                                                  Parameter Estimates                           
+
+                        Parameter        DF  Estimate  Standard Error   t Value  Approx Pr > |t|
+                        ---------  --------  --------  --------------  --------  ---------------
+                        Mu                1  12.65165         0.22134     57.16           <.0001
+                        Sigma             1   2.19115         0.15651     14.00           <.0001
+
+                                                  Pareto Distribution             
+                                                Distribution Information          
+
+                                      Name                     Pareto             
+                                      Description              Pareto Distribution
+                                      Distribution Parameters  2                  
+
+                                                  Convergence Status              
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                  Optimization Summary        
+
+                                          Optimization Technique  Trust Region
+                                          Iterations              4           
+                                          Function Calls          5           
+                                          Log Likelihood          -1487.32928 
+
+                                                     Fit Statistics        
+
+                                             -2 Log Likelihood   2974.65857
+                                             AIC                 2978.65857
+                                             AICC                2978.78228
+                                             BIC                 2983.86891
+                                             Kolmogorov-Smirnov     0.76346
+                                             Anderson-Darling       0.64110
+                                             Cramer-von Mises       0.10360
+
+                                                  Parameter Estimates                             
+
+                      Parameter        DF      Estimate  Standard Error   t Value  Approx Pr > |t|
+                      ---------  --------  ------------  --------------  --------  ---------------
+                      Theta             1  158673.40895     60146.24865      2.64           0.0097
+                      Alpha             1       0.66848         0.12193      5.48           <.0001
+
+                                                    Gpd Distribution                    
+                                                Distribution Information                
+
+                                Name                     Gpd                            
+                                Description              Generalized Pareto Distribution
+                                Distribution Parameters  2                              
+
+                                                  Convergence Status              
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                  Optimization Summary        
+
+                                          Optimization Technique  Trust Region
+                                          Iterations              4           
+                                          Function Calls          5           
+                                          Log Likelihood          -1487.32928 
+
+                                                     Fit Statistics        
+
+                                             -2 Log Likelihood   2974.65857
+                                             AIC                 2978.65857
+                                             AICC                2978.78228
+                                             BIC                 2983.86891
+                                             Kolmogorov-Smirnov     0.76346
+                                             Anderson-Darling       0.64110
+                                             Cramer-von Mises       0.10360
+
+                                                  Parameter Estimates                             
+
+                      Parameter        DF      Estimate  Standard Error   t Value  Approx Pr > |t|
+                      ---------  --------  ------------  --------------  --------  ---------------
+                      Theta             1  237365.39675     59016.57725      4.02           0.0001
+                      Xi                1       1.49594         0.27285      5.48           <.0001
+
+                                                 Weibull Distribution             
+                                               Distribution Information           
+
+                                     Name                     Weibull             
+                                     Description              Weibull Distribution
+                                     Distribution Parameters  2                   
+
+                                                  Convergence Status              
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                  Optimization Summary        
+
+                                          Optimization Technique  Trust Region
+                                          Iterations              4           
+                                          Function Calls          5           
+                                          Log Likelihood          -1493.13062 
+
+                                                     Fit Statistics        
+
+                                             -2 Log Likelihood   2986.26124
+                                             AIC                 2990.26124
+                                             AICC                2990.38495
+                                             BIC                 2995.47158
+                                             Kolmogorov-Smirnov     0.95804
+                                             Anderson-Darling       1.59588
+                                             Cramer-von Mises       0.20764
+
+                                                  Parameter Estimates                             
+
+                      Parameter        DF      Estimate  Standard Error   t Value  Approx Pr > |t|
+                      ---------  --------  ------------  --------------  --------  ---------------
+                      Theta             1  934203.83372    217260.09443      4.30           <.0001
+                      Tau               1       0.46087         0.03336     13.81           <.0001
+
+
+                                                   The Jenner System            07:58 Wednesday, December 30, 2026     4
+
+                                                  The HPCDM Procedure
+                                                Performance Information
+
+                                           Execution Mode     Single-Machine
+                                           Number of Threads  2             
+
+
+                                                   The Jenner System            07:58 Wednesday, December 30, 2026     5
+
+                                                  The HPCDM Procedure
+
+Severity Model: Logn
+Count Model: Poisson
+
+                                           Compound Distribution Information
+
+                           Severity Model  Lognormal Distribution                            
+                           Count Model     Poisson Model in Item Store WORK.COUNTSTOREPOISSON
+
+                                               Sample Summary Statistics
+
+                            Mean                  3619180.9  Median                 94768.2
+                            Standard Deviation     28249442  Interquartile Range  1176415.7
+                            Variance            7.980310E14  Minimum                      0
+                            Skewness               28.76036  Maximum              1.54148E9
+                            Kurtosis                 1167.9  Sample Size              10000
+
+                                                   Sample Percentiles
+
+                                                 Percentile      Value
+                                                 ----------  ---------
+                                                          1          0
+                                                          5          0
+                                                         10          0
+                                                         25          0
+                                                         30          0
+                                                         50    94768.2
+                                                         70   767892.1
+                                                         75  1176415.7
+                                                         80  1840804.2
+                                                         90  5536639.3
+                                                         95   12147135
+                                                       97.5   23313008
+                                                         99   50547580
+                                                       99.5   87400706
+                                                       99.9  427405957
+
+                                                 Percentile Method = 5
+
+
+                                                   The Jenner System            07:58 Wednesday, December 30, 2026     6
+
+                                                  The HPCDM Procedure
+
+Severity Model: Logn
+Count Model: Poisson
+
+                                              Sample Perturbation Analysis
+
+                                     Statistic             Estimate  Standard Error
+                                     ------------------  ----------  --------------
+                                     Mean                 3721151.0       1662151.1
+                                     Standard Deviation    31016860        23119224
+                                     Variance            1.48585E15      2.80538E15
+                                     Skewness              34.67201        14.99844
+                                     Kurtosis                1879.8          1590.0
+
+                                            Number of Perturbed Samples = 50
+                                            Size of Each Sample = 10000
+
+                                        Sample Percentile Perturbation Analysis
+
+                                         Percentile   Estimate  Standard Error
+                                         ----------  ---------  --------------
+                                                  1          0               0
+                                                  5          0               0
+                                                 10          0               0
+                                                 25          0               0
+                                                 30  223.97248          1583.7
+                                                 50   112402.0         58721.3
+                                                 70   798278.4        253119.6
+                                                 75  1230820.7        377341.8
+                                                 80  1920462.6        591109.3
+                                                 90  5674388.2       1958193.2
+                                                 95   12967913       5075710.5
+                                               97.5   25857958        10815975
+                                                 99   57114520        25275201
+                                               99.5   99549482        48196484
+                                               99.9  325124736       198804740
+
+                                            Number of Perturbed Samples = 50
+                                            Size of Each Sample = 10000
+
